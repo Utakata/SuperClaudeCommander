@@ -24,8 +24,9 @@ Preferred communication style: Simple, everyday language.
 
 ### Frontend Architecture
 - **Framework**: Streamlit web application providing reactive UI components
-- **Component-Based Design**: Modular architecture with separate components for command building, history management, and output display
-- **Session State Management**: Streamlit session state handles command history, current directory, execution status, and output persistence
+- **Step-by-Step Wizard**: Main interface uses a wizard pattern for intuitive command generation
+- **Component-Based Design**: Modular architecture with wizard component, advanced generator, and configuration modules
+- **Session State Management**: Streamlit session state handles wizard steps, command configurations, and generation history
 
 ### Backend Architecture
 - **Command Orchestration Pattern**: GUI acts as a wrapper around the underlying Claude CLI, constructing command strings and executing them as child processes
