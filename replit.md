@@ -1,8 +1,16 @@
-# SuperClaude GUI
+# SuperClaude GUI Framework v4.0.8
 
 ## Overview
 
-SuperClaude GUI is a Streamlit-based web application that provides a graphical user interface for the SuperClaude CLI framework. SuperClaude is a meta-programming configuration framework that enhances Anthropic's Claude Code CLI with additional commands, personas, and flags. This GUI serves as an intelligent command builder and process wrapper, allowing users to construct valid SuperClaude commands through visual interfaces rather than memorizing CLI syntax.
+SuperClaude GUI is a comprehensive Streamlit-based web application that provides a powerful graphical interface for the SuperClaude Framework v4.0.8. SuperClaude is a meta-programming configuration framework that transforms Claude Code into a structured development platform through behavioral instruction injection and component orchestration. 
+
+This GUI implementation includes:
+- **22 Slash Commands** - Complete command set for all development tasks
+- **14 Specialized AI Agents** - Expert personas for different domains
+- **6 Behavioral Modes** - Adaptive execution patterns
+- **6 MCP Server Integrations** - Extended capabilities through Model Context Protocol
+- **Session Management** - Save and restore complete work sessions
+- **Windows/Unix Compatibility** - Cross-platform support
 
 The application targets developers who prefer visual interfaces over command-line tools, SuperClaude power users who need faster command construction, and technical managers who require easier access to AI-powered development tools.
 

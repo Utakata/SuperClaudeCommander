@@ -340,71 +340,99 @@ BEHAVIORAL_MODES = {
     }
 }
 
-# MCPサーバー統合 (6 MCP Servers)
+# MCPサーバー統合 (6 MCP Servers) - SuperClaude Framework公式
 MCP_SERVERS = {
     "context7": {
         "name": "Context7",
-        "description": "ドキュメント検索とコンテキスト管理",
-        "capabilities": ["ドキュメント検索", "コンテキスト追跡", "知識ベース"],
+        "description": "公式ライブラリドキュメントとパターン",
+        "capabilities": ["公式ドキュメント", "APIリファレンス", "ベストプラクティス"],
         "icon": "📚",
+        "purpose": "ライブラリとフレームワークの公式ドキュメントへのアクセス",
+        "triggers": ["import文", "フレームワークキーワード", "ドキュメントリクエスト"],
+        "requirements": "Node.js 16+",
         "config": {
             "enabled": False,
-            "endpoint": "",
-            "api_key": ""
+            "command": "npx",
+            "args": ["-y", "@upstash/context7-mcp@latest"],
+            "api_key_required": False
         }
     },
-    "sequential": {
-        "name": "Sequential",
-        "description": "順次処理と分析",
-        "capabilities": ["ステップ実行", "パイプライン", "ワークフロー"],
-        "icon": "🔄",
+    "sequential-thinking": {
+        "name": "Sequential Thinking",
+        "description": "構造化された多段階推論と体系的分析",
+        "capabilities": ["マルチステップ推論", "体系的分析", "問題解決"],
+        "icon": "🧠",
+        "purpose": "複雑な問題の段階的な分析と解決",
+        "triggers": ["複雑なデバッグ", "--thinkフラグ", "アーキテクチャ分析"],
+        "requirements": "Node.js 16+",
         "config": {
             "enabled": False,
-            "endpoint": "",
-            "api_key": ""
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+            "api_key_required": False
         }
     },
     "magic": {
         "name": "Magic",
-        "description": "UI生成とインターフェース構築",
-        "capabilities": ["UI生成", "コンポーネント作成", "レイアウト"],
+        "description": "21st.devパターンからのモダンUIコンポーネント生成",
+        "capabilities": ["UIコンポーネント生成", "アクセシブルデザイン", "モダンパターン"],
         "icon": "✨",
+        "purpose": "プロフェッショナルなUIコンポーネントの自動生成",
+        "triggers": ["UIリクエスト", "/uiコマンド", "コンポーネント開発"],
+        "requirements": "Node.js 16+, TWENTYFIRST_API_KEY",
         "config": {
             "enabled": False,
-            "endpoint": "",
-            "api_key": ""
+            "command": "npx",
+            "args": ["@21st-dev/magic"],
+            "api_key_required": True,
+            "api_key_env": "TWENTYFIRST_API_KEY"
         }
     },
     "playwright": {
         "name": "Playwright",
-        "description": "ブラウザ自動化とテスト",
-        "capabilities": ["E2Eテスト", "ブラウザ操作", "スクリーンショット"],
+        "description": "リアルブラウザ自動化とE2Eテスト",
+        "capabilities": ["E2Eテスト", "ブラウザ自動化", "ビジュアル検証"],
         "icon": "🎭",
+        "purpose": "ブラウザベースのテストと自動化",
+        "triggers": ["ブラウザテスト", "E2Eシナリオ", "ビジュアル検証"],
+        "requirements": "Node.js 16+",
         "config": {
             "enabled": False,
-            "endpoint": "",
-            "api_key": ""
+            "command": "npx",
+            "args": ["@playwright/mcp@latest"],
+            "api_key_required": False
         }
     },
-    "puppeteer": {
-        "name": "Puppeteer",
-        "description": "ヘッドレスブラウザ制御",
-        "capabilities": ["スクレイピング", "PDF生成", "自動化"],
-        "icon": "🎪",
+    "morphllm-fast-apply": {
+        "name": "Morphllm Fast Apply",
+        "description": "効率的なパターンベースのコード変換",
+        "capabilities": ["複数ファイル編集", "リファクタリング", "フレームワーク移行"],
+        "icon": "🔄",
+        "purpose": "大規模なコードベースの一括変換",
+        "triggers": ["複数ファイル編集", "リファクタリング", "フレームワーク移行"],
+        "requirements": "Node.js 16+, MORPH_API_KEY",
         "config": {
             "enabled": False,
-            "endpoint": "",
-            "api_key": ""
+            "command": "npx",
+            "args": ["@morph-llm/morph-fast-apply"],
+            "api_key_required": True,
+            "api_key_env": "MORPH_API_KEY"
         }
     },
-    "filesystem": {
-        "name": "FileSystem",
-        "description": "ファイルシステム操作",
-        "capabilities": ["ファイル操作", "ディレクトリ管理", "監視"],
-        "icon": "📁",
+    "serena": {
+        "name": "Serena",
+        "description": "プロジェクトメモリを持つセマンティックコード理解",
+        "capabilities": ["シンボル操作", "大規模コードベース", "セッション管理"],
+        "icon": "🧭",
+        "purpose": "プロジェクトの深い理解と長期記憶",
+        "triggers": ["シンボル操作", "大規模コードベース", "セッション管理"],
+        "requirements": "Python 3.9+, uvパッケージマネージャー",
         "config": {
-            "enabled": True,
-            "base_path": normalize_path("./")
+            "enabled": False,
+            "command": "uv",
+            "args": ["run", "serena", "start-mcp-server", "--context", "ide-assistant"],
+            "cwd": "$HOME/.claude/serena",
+            "api_key_required": False
         }
     }
 }
