@@ -1,0 +1,63 @@
+# SuperClaude GUI
+
+## Overview
+
+SuperClaude GUI is a Streamlit-based web application that provides a graphical user interface for the SuperClaude CLI framework. SuperClaude is a meta-programming configuration framework that enhances Anthropic's Claude Code CLI with additional commands, personas, and flags. This GUI serves as an intelligent command builder and process wrapper, allowing users to construct valid SuperClaude commands through visual interfaces rather than memorizing CLI syntax.
+
+The application targets developers who prefer visual interfaces over command-line tools, SuperClaude power users who need faster command construction, and technical managers who require easier access to AI-powered development tools.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: Streamlit web application providing reactive UI components
+- **Component-Based Design**: Modular architecture with separate components for command building, history management, and output display
+- **Session State Management**: Streamlit session state handles command history, current directory, execution status, and output persistence
+
+### Backend Architecture
+- **Command Orchestration Pattern**: GUI acts as a wrapper around the underlying Claude CLI, constructing command strings and executing them as child processes
+- **Process Management**: Uses Python's subprocess module to execute CLI commands with timeout handling and output capture
+- **Configuration-Driven Design**: Centralized configuration system defining available commands, personas, and flags
+
+### Core Components
+1. **CommandBuilder**: Interactive UI for constructing SuperClaude commands with support for persona selection and flag configuration
+2. **HistoryManager**: Manages command execution history with export capabilities and command reuse functionality
+3. **OutputDisplay**: Handles display of command results with syntax highlighting and multiple output formats
+4. **CommandExecutor**: Manages subprocess execution with timeout handling and error capture
+
+### Data Flow Architecture
+- User interactions → Command construction → CLI subprocess execution → Output capture → GUI display
+- No direct database storage; uses Streamlit session state for temporary data persistence
+- Configuration loaded from Python dictionaries defining available commands and options
+
+### Error Handling
+- Subprocess timeout management (5-minute default)
+- Working directory validation
+- Command execution status tracking
+- Graceful error display in the UI
+
+## External Dependencies
+
+### Core Dependencies
+- **Streamlit**: Web application framework for the GUI interface
+- **Python subprocess**: For executing Claude CLI commands as child processes
+- **Pygments**: Syntax highlighting for code output display
+
+### Required External Tools
+- **Claude CLI**: Must be installed and configured on the system (Anthropic's Claude Code CLI)
+- **SuperClaude Framework**: Configuration files and command definitions that extend Claude CLI functionality
+
+### System Dependencies
+- Python 3.x runtime environment
+- Operating system with subprocess support for CLI execution
+- File system access for working directory management and file operations
+
+### Optional Integrations
+- **MCP Servers**: Support for Context7 (documentation), Sequential (analysis), Magic (UI generation), and Playwright/Puppeteer (testing) servers
+- **Export Functionality**: JSON export for command history
+- **File Download**: Text file export for command outputs
+
+The application is designed to be platform-agnostic and works wherever Streamlit and the Claude CLI can be installed, making it suitable for cross-platform deployment.
