@@ -2,17 +2,19 @@
 
 ## Overview
 
-SuperClaude GUI is a comprehensive Streamlit-based web application that provides a powerful graphical interface for the SuperClaude Framework v4.0.8. SuperClaude is a meta-programming configuration framework that transforms Claude Code into a structured development platform through behavioral instruction injection and component orchestration. 
+SuperClaude GUI is a comprehensive Streamlit-based web application that provides a powerful graphical interface for the SuperClaude Framework v4.0.8. SuperClaude is a meta-programming configuration framework that transforms Claude Code into a structured development platform through behavioral instruction injection and component orchestration.
 
 This GUI implementation includes:
-- **22 Slash Commands** - Complete command set for all development tasks
-- **14 Specialized AI Agents** - Expert personas for different domains
-- **6 Behavioral Modes** - Adaptive execution patterns
-- **6 MCP Server Integrations** - Extended capabilities through Model Context Protocol
+- **22 Official Commands** - Complete command set from GitHub documentation (/sc:brainstorm, /sc:implement, etc.)
+- **14 Specialized AI Agents** - Expert personas (@agent-system-architect, @agent-python-expert, etc.)
+- **6 Behavioral Modes** - Adaptive execution patterns (--brainstorm, --introspect, --task-manage, etc.)
+- **6 MCP Server Integrations** - Extended capabilities (Context7, Sequential, Magic, Playwright, Morphllm, Serena)
+- **Comprehensive Command Generator** - Visual interface for building complex SuperClaude commands
 - **Session Management** - Save and restore complete work sessions
 - **Windows/Unix Compatibility** - Cross-platform support
+- **Japanese Interface** - Full Japanese localization for better UX
 
-The application targets developers who prefer visual interfaces over command-line tools, SuperClaude power users who need faster command construction, and technical managers who require easier access to AI-powered development tools.
+The application is designed specifically for command generation, targeting developers who prefer visual interfaces over command-line tools, SuperClaude power users who need faster command construction, and technical managers who require easier access to AI-powered development tools.
 
 ## User Preferences
 

@@ -1,6 +1,12 @@
 """
-SuperClaude GUI - Version 4.0.8
-完全なコマンドラインフレームワークのための統合グラフィカルインターフェース
+SuperClaude Framework GUI v4.0.8
+公式GitHub仕様準拠 - 完全なコマンド生成システム
+
+✅ 22個のスラッシュコマンド (/sc:brainstorm, /sc:implement 等)
+✅ 14個の専門AIエージェント (@agent-system-architect 等)
+✅ 6つの動作モード (--brainstorm, --introspect 等)
+✅ 6つのMCPサーバー統合 (Context7, Sequential, Magic 等)
+✅ Windows/Unix互換性
 """
 
 import streamlit as st
@@ -26,7 +32,7 @@ from config.superclaude_config import (
 
 # ページ設定
 st.set_page_config(
-    page_title="SuperClaude GUI v4.0.8",
+    page_title="SuperClaude Framework v4.0.8 - コマンドジェネレーター",
     page_icon="🚀",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -117,8 +123,8 @@ def execute_command(command):
     st.rerun()
 
 # メインヘッダー
-st.markdown('<h1 class="main-header">🚀 SuperClaude GUI Framework v4.0.8</h1>', unsafe_allow_html=True)
-st.markdown('<p style="text-align: center; color: #666;">高度なAI駆動開発プラットフォーム - 22コマンド、14エージェント、6モード、6MCPサーバー統合</p>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">🚀 SuperClaude Framework v4.0.8</h1>', unsafe_allow_html=True)
+st.markdown('<p style="text-align: center; color: #666;">公式GitHub仕様準拠 - 完全なコマンド生成システム</p>', unsafe_allow_html=True)
 
 # フレームワーク統計の表示
 with st.container():
@@ -142,10 +148,10 @@ with st.container():
 
 # タブインターフェース
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "🚀 コマンドジェネレーター",
     "🎯 コマンド実行",
     "📚 履歴管理", 
     "💼 セッション管理",
-    "🔌 MCP統合",
     "📊 統計情報"
 ])
 
@@ -238,8 +244,14 @@ with st.sidebar:
             if built_command:
                 st.info(f"テストモード: {built_command}")
 
-# タブ1: コマンド実行
+# タブ1: コマンドジェネレーター (メイン機能)
 with tab1:
+    # MCPサーバーマネージャーを表示（コマンドジェネレーター統合）
+    mcp_manager = MCPServerManager()
+    mcp_manager.render()
+
+# タブ2: コマンド実行
+with tab2:
     # 出力表示コンポーネント
     output_display = OutputDisplay()
     output_display.render(st.session_state.execution_output, st.session_state.is_executing)
@@ -262,8 +274,8 @@ with tab1:
             success_rate = (successful_commands / total_commands * 100) if total_commands > 0 else 0
             st.metric("成功率", f"{success_rate:.1f}%")
 
-# タブ2: 履歴管理
-with tab2:
+# タブ3: 履歴管理
+with tab3:
     history_manager = HistoryManager()
     selected_command = history_manager.render(st.session_state.command_history)
     
@@ -287,15 +299,10 @@ with tab2:
                 st.code(selected_command['command'])
                 st.success("コマンドを表示しました（手動でコピーしてください）")
 
-# タブ3: セッション管理
-with tab3:
+# タブ4: セッション管理
+with tab4:
     session_manager = SessionManager()
     session_manager.render()
-
-# タブ4: MCP統合
-with tab4:
-    mcp_manager = MCPServerManager()
-    mcp_manager.render()
 
 # タブ5: 統計情報
 with tab5:

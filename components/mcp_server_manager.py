@@ -3,6 +3,7 @@
 import streamlit as st
 import os
 from config.superclaude_config import MCP_SERVERS
+from components.superclaude_command_generator import SuperClaudeCommandGenerator
 
 class MCPServerManager:
     """MCPサーバーの設定と管理"""
@@ -83,6 +84,11 @@ class MCPServerManager:
                             st.info("無効")
         
         with tab2:
+            # SuperClaude Framework完全コマンドジェネレーターを使用
+            generator = SuperClaudeCommandGenerator()
+            generator.render()
+            return  # 以降の古いコードをスキップ
+            
             st.subheader("⚙️ 設定とコマンド生成")
             
             # 必須APIキー設定のみ表示
